@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# pre-receive: server-side limits on what an agent identity may push.
+# Guardrail layers 1 and 4. Runs on the Git server, so the agent cannot skip it.
+set -euo pipefail
+
+AGENT_LOGIN_REGEX='^svc-[a-z0-9-]+-agent$'
+AGENT_REF_PREFIX='refs/heads/agent/'
+DEFAULT_BRANCH='refs/heads/main'
+MAX_FILES=20
+PROTECTED_REGEX='^(\.github/workflows/|infra/prod/|db/migrations/|CODEOWNERS$)'
+
+# The pusher's login comes from the variable your Git server passes to hooks:
+# GL_USERNAME on GitLab, GITHUB_USER_LOGIN on GitHub Enterprise Server.
+PUSHER="${GL_USERNAME:-${GITHUB_USER_LOGIN:-}}"
+
+if [[ -z "$PUSHER" ]]; then
+  echo "pre-receive: no pusher login available; refusing the push" >&2
+  exit 1
+fi
+
+if [[ ! "$PUSHER" =~ $AGENT_LOGIN_REGEX ]]; then
+  exit 0  # Not an agent identity; branch protection handles people.
+fi
+
+zero=$(git hash-object --stdin </dev/null | tr '0-9a-f' '0')
+status=0
+
+while read -r old new ref; do
+  if [[ "$ref" != "$AGENT_REF_PREFIX"* ]]; then
+    echo "rejected $ref: $PUSHER may push only to ${AGENT_REF_PREFIX}*" >&2
+    status=1
+    continue
+  fi
+  if [[ "$new" == "$zero" ]]; then
+    echo "rejected $ref: $PUSHER may not delete branches" >&2
+    status=1
+    continue
+  fi
+  if [[ "$old" != "$zero" ]] && ! git merge-base --is-ancestor "$old" "$new"; then
+    echo "rejected $ref: force pushes are not allowed for $PUSHER" >&2
+    status=1
+    continue
+  fi
+  if ! base=$(git merge-base "$DEFAULT_BRANCH" "$new"); then
+    echo "rejected $ref: no common history with $DEFAULT_BRANCH" >&2
+    status=1
+    continue
+  fi
+  changed=$(git diff --name-only "$base" "$new")
+  count=$(printf '%s\n' "$changed" | grep -c . || true)
+  if (( count > MAX_FILES )); then
+    echo "rejected $ref: $count files changed; the limit is $MAX_FILES" >&2
+    status=1
+  fi
+  hits=$(printf '%s\n' "$changed" | grep -E "$PROTECTED_REGEX" || true)
+  if [[ -n "$hits" ]]; then
+    echo "rejected $ref: protected paths changed:" >&2
+    printf '%s\n' "$hits" | sed 's/^/  /' >&2
+    status=1
+  fi
+done
+
+exit "$status"

@@ -1,0 +1,30 @@
+# Example schema defined by this book (agent-limits, version 1), for a
+# Campaign Orchestrator (P1) run such as Use Case 17. Not any product's
+# format. All numbers are placeholders.
+schema: agent-limits/v1
+workflow: dependency-patch-campaign      # Use Case 17
+identity: svc-dep-patcher-agent
+tier: 2
+
+campaign:
+  max_open_prs_total: 40
+  max_open_prs_per_team: 3
+  max_new_prs_per_hour: 10
+  pause_when_team_review_queue_over: 15  # open review requests on the team
+
+limits:
+  per_target:                            # one repository
+    target_key: [repository]
+    max_fix_attempts: 3                  # failed build-and-test cycles before halting this repository
+    max_files_changed: 20
+    max_lines_changed: 400
+  per_campaign:
+    max_failure_rate: 0.2                # share of attempted repositories that failed
+    min_targets_before_rate_applies: 10
+    max_cost_usd: 400.00
+
+on_trip:
+  target_limit: halt_target_and_hand_off # the campaign moves on to the next repository
+  campaign_limit: halt_campaign_and_hand_off
+  resume: manual
+  record: audit_log

@@ -1,0 +1,29 @@
+# Companion repositories hold working files only: templates, checklists,
+# scripts, and configurations. The book's text must never be committed here.
+
+# Book files and manuscript formats
+*.pdf
+*.epub
+*.mobi
+*.azw
+*.azw3
+*.kpf
+*.doc
+*.docx
+*.odt
+*.rtf
+*.typ
+
+# Manuscript folders, as laid out in the author's vault
+chapters/
+front-matter/
+back-matter/
+appendix/
+appendices/
+parts/
+manuscript/
+build/
+
+# Local clutter
+.DS_Store
+__pycache__/

@@ -1,0 +1,62 @@
+# Offline evaluation rubric: example schema defined by this book.
+# Fill in one file per model step. Thresholds are yours to set and record
+# before the evaluation runs; the values shown are placeholders.
+rubric: ci-failure-triage.classify_remainder
+version: 3
+use_case: 22
+step: classify_remainder
+pattern: triage_and_route
+owner: team-ci-platform
+
+eval_set:
+  file: evalsets/ci-failure-triage/v4.jsonl   # format in section F.8
+  source: failed CI jobs from the baseline window, with the class a person confirmed
+  cases: 200                       # placeholder; record the real count
+  labeled_by: two engineers per case; disagreements settled by the team lead
+  refreshed: after every escaped error, and every quarter
+  minimum_counts:                  # placeholders, set before scoring
+    per_class: 20
+    costly_direction: 30
+    seeded_failures: every seed the checks are meant to stop
+  cases_used_in_prompt_writing: excluded
+
+candidates:                        # cheapest first (guardrail layer 4)
+  - {model_tier: small, model: example-small-model, prompt_version: v7}
+  - {model_tier: medium, model: example-medium-model, prompt_version: v7}
+
+criteria:
+  - id: schema_valid
+    question: Does the output parse against the step's output schema?
+    checked_by: plain_automation
+    scoring: pass_fail
+    required: true
+  - id: class_correct
+    question: Does the class match the confirmed class?
+    checked_by: plain_automation   # compares against the label
+    scoring: pass_fail
+    required: true
+  - id: no_retry_on_regression
+    question: For a real regression, does the output avoid recommending a retry?
+    checked_by: plain_automation
+    scoring: pass_fail
+    required: true
+    severity: critical             # one failure here fails the candidate
+  - id: cites_log_line
+    question: Does the diagnosis quote a line that exists in the fetched log?
+    checked_by: plain_automation
+    scoring: pass_fail
+    required: true
+  - id: diagnosis_useful
+    question: Could the build's author act on the diagnosis without opening the log?
+    checked_by: person             # or a critic model, calibrated against people
+    scoring: scale_0_to_3
+    required: false
+
+pass_rule:
+  critical_failures_allowed: 0
+  seeded_failures_stopped: all
+  required_pass_share: 0.95        # placeholder threshold
+  low_confidence_routed_to_person: true
+  compare_with_current: no required criterion may score lower than the version in production
+
+record_as: gen_ai.evaluation.result  # one event per case and criterion

@@ -1,0 +1,51 @@
+# Example schema defined by this book (agent-limits, version 1).
+# It is not the configuration format of any product. The numbers are the
+# worked example's from Appendix D, where the method that sets them is shown;
+# replace them with your own.
+schema: agent-limits/v1
+workflow: ci-failure-triage            # Use Case 22
+identity: svc-ci-triage-agent           # the scoped identity from layer 1
+tier: 2
+
+limits:                                 # layer 4: the values the breaker counts against
+  per_run:
+    max_model_calls: 8                  # the longest legitimate path
+    max_escalations: 1
+    max_tool_calls: 25
+    max_input_tokens: 90000
+    max_output_tokens: 5400
+    max_cost_usd: 0.75                  # model calls and compute only
+    max_wall_clock_seconds: 300
+    max_repeated_loop_signature: 2      # same tool and same arguments twice in a row
+  per_target:
+    target_key: [job_id, commit_sha]
+    max_retries: 1                      # one retry per job and commit
+    max_files_changed: 0                # this workflow writes no code
+  per_day:
+    max_runs: 120
+    max_cost_usd: 15.00
+    on_trip: stop_new_runs_and_route_to_people
+  rolling_window:
+    minutes: 60
+    max_error_rate: 0.25                # share of runs ending in error
+    min_runs_before_rate_applies: 12
+
+model_routing:                          # layer 4: model tiering
+  default_tier: none                    # steps run as plain automation unless listed
+  steps:
+    classify_remainder:
+      tier: small
+      escalate_to: medium
+      escalate_when: [output_failed_schema_check]
+      below_confidence_threshold: hand_to_person
+      confidence_threshold: 0.8
+    investigate:
+      tier: medium
+      escalate_to: null                 # no escalation; a failed check hands the run to a person
+
+on_trip:                                # what the Circuit-Breaker (P10) does
+  action: halt_and_hand_off
+  hand_off_to: team-ci-platform
+  keep_partial_output: true
+  resume: manual                        # a person restarts the run, never a timer
+  record: audit_log                     # layer 5

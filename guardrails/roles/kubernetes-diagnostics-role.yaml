@@ -1,0 +1,38 @@
+# Read-only diagnostics access for an incident-brief agent in one namespace.
+# Guardrail layer 1. Grants get, list and watch only: no secrets, no exec,
+# no port-forward, no writes.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: incident-brief-agent
+  namespace: checkout
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: agent-diagnostics-readonly
+  namespace: checkout
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "services", "endpoints", "events"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets", "statefulsets", "daemonsets"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["events.k8s.io"]
+    resources: ["events"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: incident-brief-agent-diagnostics
+  namespace: checkout
+subjects:
+  - kind: ServiceAccount
+    name: incident-brief-agent
+    namespace: checkout
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: agent-diagnostics-readonly

@@ -1,0 +1,10 @@
+{
+  "grants": {
+    "svc-incident-brief": {"tier": 1, "tools": ["logs.query", "traces.query", "deploys.list"]},
+    "svc-remediate": {"tier": 2, "tools": ["runbook.execute", "logs.query"]}
+  },
+  "runbooks": {
+    "restart-pod": {"version": "3", "services": ["checkout", "search"]},
+    "scale-out": {"version": "7", "services": ["checkout"]}
+  }
+}

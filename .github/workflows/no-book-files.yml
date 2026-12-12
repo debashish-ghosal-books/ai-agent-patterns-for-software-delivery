@@ -1,0 +1,24 @@
+name: No book files
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fail if book text, PDFs, or e-books are in the repository
+        run: |
+          bad=$(git ls-files | grep -iE '\.(pdf|epub|mobi|azw3?|kpf|docx?|odt|rtf|typ)$|(^|/)(chapters|front-matter|back-matter|appendix|appendices|parts|manuscript|build)/' || true)
+          big=$(git ls-files -z | xargs -0 -r du -k | awk '$1 > 1024 {print $2}')
+          if [ -n "$bad$big" ]; then
+            echo "These files must not be in a companion repository (book text, PDFs, e-books, manuscript folders, or files over 1 MB):"
+            printf '%s\n' $bad $big
+            exit 1
+          fi
+          echo "No book files found."
