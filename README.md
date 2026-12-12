@@ -45,4 +45,4 @@ All the books and their companion repositories: [github.com/debashish-ghosal-boo
 
 ## License and Copyright
 
-Copyright © 2026 Debashish Ghosal. All rights reserved. You may copy and adapt the templates and configurations in this repository for use inside your own organization. Don't republish or sell them. The full terms are in [LICENSE](LICENSE).
+Copyright © 2027 Debashish Ghosal. All rights reserved. You may copy and adapt the templates and configurations in this repository for use inside your own organization. Don't republish or sell them. The full terms are in [LICENSE](LICENSE).

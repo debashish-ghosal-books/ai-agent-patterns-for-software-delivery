@@ -1,5 +1,5 @@
-# Citation check on generated briefs: structural validation (guardrail layer 2)
-# run as a Policy Gate (P8) before a brief, postmortem draft or status report
+# Citation check on generated briefs: a Policy Gate (P8), as in Use Cases 16 and 18,
+# run before a brief, postmortem draft or status report
 # reaches a person. Every claim must cite evidence the workflow itself retrieved.
 package briefs.citations
 
