@@ -3,7 +3,7 @@
 # worked example's from Appendix D, where the method that sets them is shown;
 # replace them with your own.
 schema: agent-limits/v1
-workflow: ci-failure-triage            # Use Case 22
+workflow: ci-failure-triage            # Use Case 14
 identity: svc-ci-triage-agent           # the scoped identity from layer 1
 tier: 2
 

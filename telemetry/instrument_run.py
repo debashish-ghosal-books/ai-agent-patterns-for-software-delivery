@@ -1,4 +1,4 @@
-"""Spans for one run of a workflow (Use Case 22 at Tier 2).
+"""Spans for one run of a workflow (Use Case 14 at Tier 2).
 
 GenAI attribute names follow the OpenTelemetry GenAI semantic conventions
 (status: Development). Attributes under com.example.agentflow are this
@@ -19,7 +19,7 @@ def run_workflow(run_id: str, job_id: str, commit_sha: str) -> None:
             "gen_ai.operation.name": "invoke_workflow",
             "gen_ai.agent.name": "ci-failure-triage",
             f"{NS}.run.id": run_id,
-            f"{NS}.use_case": 22,
+            f"{NS}.use_case": 14,
             f"{NS}.patterns": ["triage_and_route", "react", "policy_gate", "circuit_breaker"],
             f"{NS}.tier": 2,
             f"{NS}.trigger.type": "event",

@@ -3,7 +3,7 @@
 # before the evaluation runs; the values shown are placeholders.
 rubric: ci-failure-triage.classify_remainder
 version: 3
-use_case: 22
+use_case: 14
 step: classify_remainder
 pattern: triage_and_route
 owner: team-ci-platform

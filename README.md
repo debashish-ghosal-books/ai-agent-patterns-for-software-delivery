@@ -1,16 +1,16 @@
 # AI Agent Patterns for Software Delivery
 
-*10 Patterns and 30 Workflows That Remove the Waits Across Product, Engineering, Security, and SRE*
+*10 Patterns and 20 Workflows That Remove the Waits Across Product, Engineering, Security, and SRE*
 
 <img src="cover.jpg" alt="Cover of AI Agent Patterns for Software Delivery" width="200" align="right">
 
-Companion repository for the book by Debashish Ghosal. This repository is for the files a reader can put to work: the guardrail and policy templates from the book's Appendix B, the telemetry example, evaluation rubric, and evaluation set from Appendix F, and the before-and-after measurement worksheet from Appendix A. The chapters aren't here.
+Companion repository for the book by Debashish Ghosal. This repository is for the files a reader can put to work: the guardrail and policy templates that the book's Appendix B describes, the telemetry example, evaluation rubric, and evaluation set that Appendix F defines, and the before-and-after measurement worksheet from Appendix A. The book describes these files and doesn't print them in full, so this repository is their only complete copy. The chapters aren't here.
 
 ## About the Book
 
 Coming January 2027.
 
-The waits a value stream map finds in software delivery repeat from team to team, and the agent workflows that remove them are built from a small set of patterns. The book teaches ten of those patterns, then shows for thirty delivery workflows which patterns each one combines, how much autonomy to grant it, and which deterministic checks stop it when it goes wrong. It is written for product managers, engineers and architects, quality engineers, DevOps and platform engineers, security engineers, SREs, and the leaders who decide which waits to remove first.
+The waits a value stream map finds in software delivery repeat from team to team, and the agent workflows that remove them are built from a small set of patterns. The book teaches ten of those patterns, then shows for twenty delivery workflows which patterns each one combines, how much autonomy to grant it, and which deterministic checks stop it when it goes wrong. It is written for product managers, engineers and architects, quality engineers, DevOps and platform engineers, security engineers, SREs, and the leaders who decide which waits to remove first.
 
 <br clear="right">
 

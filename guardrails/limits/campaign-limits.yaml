@@ -1,8 +1,8 @@
 # Example schema defined by this book (agent-limits, version 1), for a
-# Campaign Orchestrator (P1) run such as Use Case 17. Not any product's
+# Campaign Orchestrator (P1) run such as Use Case 11. Not any product's
 # format. All numbers are placeholders.
 schema: agent-limits/v1
-workflow: dependency-patch-campaign      # Use Case 17
+workflow: dependency-patch-campaign      # Use Case 11
 identity: svc-dep-patcher-agent
 tier: 2
 
