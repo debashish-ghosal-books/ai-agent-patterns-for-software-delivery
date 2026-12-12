@@ -3,6 +3,12 @@
     "svc-incident-brief": {"tier": 1, "tools": ["logs.query", "traces.query", "deploys.list"]},
     "svc-remediate": {"tier": 2, "tools": ["runbook.execute", "logs.query"]}
   },
+  "tools": {
+    "logs.query": {"mode": "read"},
+    "traces.query": {"mode": "read"},
+    "deploys.list": {"mode": "read"},
+    "runbook.execute": {"mode": "write"}
+  },
   "runbooks": {
     "restart-pod": {"version": "3", "services": ["checkout", "search"]},
     "scale-out": {"version": "7", "services": ["checkout"]}

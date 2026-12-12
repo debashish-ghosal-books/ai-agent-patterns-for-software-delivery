@@ -1,6 +1,6 @@
 {
   "agent":    {"id": "svc-incident-brief"},
-  "tool":     {"name": "logs.query", "mode": "read"},
+  "tool":     {"name": "logs.query"},
   "target":   {"environment": "production", "service": "checkout"},
   "args":     {"window_minutes": 30},
   "approval": {"id": "APR-1042"}

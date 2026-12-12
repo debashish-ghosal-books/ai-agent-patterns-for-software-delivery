@@ -19,6 +19,41 @@ limits := {
 
 lines_changed := sum([n | some f in input.files; n := f.additions + f.deletions])
 
+# A missing field must block, not pass: read it through object.get and give
+# each one a rule with a fixed message.
+deny contains "input does not say whether the author is an agent" if {
+	not is_boolean(object.get(input, ["author", "is_agent"], null))
+}
+
+deny contains "agent PR input has no list of files" if {
+	input.author.is_agent
+	not is_array(object.get(input, "files", null))
+}
+
+deny contains msg if {
+	input.author.is_agent
+	some f in object.get(input, "files", [])
+	not is_number(object.get(f, "additions", null))
+	msg := sprintf("file %q has no count of added lines", [object.get(f, "path", "")])
+}
+
+deny contains msg if {
+	input.author.is_agent
+	some f in object.get(input, "files", [])
+	not is_number(object.get(f, "deletions", null))
+	msg := sprintf("file %q has no count of deleted lines", [object.get(f, "path", "")])
+}
+
+deny contains "agent PR input has no team or no open agent PR counts" if {
+	input.author.is_agent
+	not is_string(object.get(input, "team", null))
+}
+
+deny contains "agent PR input has no team or no open agent PR counts" if {
+	input.author.is_agent
+	not is_object(object.get(input, "open_agent_prs", null))
+}
+
 deny contains msg if {
 	input.author.is_agent
 	count(input.files) > limits.max_files_changed

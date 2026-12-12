@@ -10,6 +10,7 @@ The guardrail and policy templates from *AI Agent Patterns for Software Delivery
 | [`call.json`](call.json) | B.1, the example input in the policy's header comment | `opa eval`, to try the policy |
 | [`policies/pullrequest.rego`](policies/pullrequest.rego) | B.2 Pull Request Blast Radius | CI, as a required check |
 | [`policies/dependencies.rego`](policies/dependencies.rego) | B.3 Dependency Version, License and Provenance | Before a dependency pull request opens |
+| [`policies/dependencies_test.rego`](policies/dependencies_test.rego) | B.3, the tests | CI, with `opa test` |
 | [`policies/citations.rego`](policies/citations.rego) | B.4 Citation Check for Generated Briefs | Before a brief reaches a person |
 | [`hooks/pre-receive`](hooks/pre-receive) | B.5 Server-Side Pre-Receive Hook | The Git server |
 | [`hooks/pre-push`](hooks/pre-push) | B.6 Client-Side Pre-Push Hook | The agent's sandbox |

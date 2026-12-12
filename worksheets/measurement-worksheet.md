@@ -48,7 +48,7 @@ List every event inside either window that could move the numbers by itself: a r
 
 ## A.3 Record Each Item
 
-Keep one row per item. Compute wait at the target step as the time work started minus the time the item arrived; if no system records the start of work, use the time the item left minus the time it arrived, minus the touch time at the step. Compute lead time as the end event minus the start event in calendar hours, nights and weekends included. Record a person's touch time from a system where one tracks working time, and otherwise from the person's own note written when they finish the item. Record the agent's touch time from the run's spans (Appendix F) at its real length, never as zero.
+Keep one row per item. Compute wait at the target step as the time work started minus the time the item arrived; if no system records the start of work, use the time the item left minus the time it arrived, minus the touch time at the step. Compute lead time as the end event minus the start event in calendar hours, nights and weekends included. Record a person's touch time from a system where one tracks working time, and otherwise from the person's own note written when they finish the item. Record the agent's touch time from the run's spans (Appendix F) at its real length, never as zero. Count touch time only on the steps along the item's longest path, the path that sets its lead time, so that work done side by side counts once.
 
 The receiving step fills in the last three columns. Mark an item usable as-is only when the receiving step used it with nothing to correct, add or send back, and give the reason when it is not, in a few fixed categories such as missing information, wrong information, wrong format or needed rework. Count a rework loop each time the item came back after someone called it done: a pull request reopened after review, a ticket reopened after closing, or a handoff sent back to the step before.
 
@@ -60,7 +60,7 @@ The receiving step fills in the last three columns. Mark an item usable as-is on
 
 ## A.4 Compute the Measures
 
-When a few items take far longer than the rest, the mean moves with them and stops describing the typical item. Report the median and the 85th percentile for the time measures, with the number of items behind each, and leave the mean out of the comparison. Compute flow efficiency per item as touch time divided by lead time, multiplied by 100, then take the median across items. %C&A and rework loops are one value per window: %C&A is the items marked usable as-is divided by the items the receiving step recorded, multiplied by 100, and rework loops are the total loops divided by the items in the window.
+When a few items take far longer than the rest, the mean moves with them and stops describing the typical item. Report the median and the 85th percentile for the time measures, with the number of items behind each, and leave the mean out of the comparison. Compute flow efficiency per item as the touch time along the longest path that sets the lead time, divided by the lead time and multiplied by 100, then take the median across items. Touch time on steps that ran beside that path stays out of the ratio, since adding it can take flow efficiency past 100%. %C&A and rework loops are one value per window: %C&A is the items marked usable as-is divided by the items the receiving step recorded, multiplied by 100, and rework loops are the total loops divided by the items in the window.
 
 | Measure | How to compute | Baseline median | Baseline 85th percentile | After median | After 85th percentile | Items (before / after) |
 |---|---|---|---|---|---|---|
@@ -68,7 +68,7 @@ When a few items take far longer than the rest, the mean moves with them and sto
 | Wait time at the target step (h) | Work started minus arrived | | | | | |
 | Touch time, person (min) | From A.3 | | | | | |
 | Touch time, agent (min) | From A.3 | | | | | |
-| Flow efficiency (%) | Touch time divided by lead time, times 100, per item | | | | | |
+| Flow efficiency (%) | Touch time along the longest path divided by lead time, times 100, per item | | | | | |
 
 | Measure | How to compute | Baseline | After | Items (before / after) |
 |---|---|---|---|---|

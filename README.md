@@ -18,7 +18,7 @@ The waits a value stream map finds in software delivery repeat from team to team
 
 | Folder | What it holds | From the book |
 |---|---|---|
-| [`guardrails/`](guardrails/) | Four policies for Open Policy Agent (OPA) with their tests, the grant file and an example call; server-side and client-side Git hooks; read-only Kubernetes and PostgreSQL roles for diagnostics agents; and the run and campaign limits | Appendix B |
+| [`guardrails/`](guardrails/) | Four policies for Open Policy Agent (OPA), tests for the tool-call and dependency policies, the grant file and an example call; server-side and client-side Git hooks; read-only Kubernetes and PostgreSQL roles for diagnostics agents; and the run and campaign limits | Appendix B |
 | [`telemetry/`](telemetry/) | The OpenTelemetry instrumentation example in Python, the offline evaluation rubric, and an example evaluation set in JSON Lines | Appendix F |
 | [`worksheets/`](worksheets/) | The before-and-after measurement worksheet | Appendix A |
 

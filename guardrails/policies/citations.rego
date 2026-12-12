@@ -13,6 +13,18 @@ package briefs.citations
 
 evidence_ids := {e.id | some e in input.evidence}
 
+# A brief with no list of claims, or a claim with no type, blocks: read
+# through object.get, a missing field would otherwise let the brief through.
+deny contains "brief has no list of claims" if {
+	not is_array(object.get(input, ["brief", "claims"], null))
+}
+
+deny contains msg if {
+	some i, claim in input.brief.claims
+	not is_string(object.get(claim, "type", null))
+	msg := sprintf("claim %d has no type", [i])
+}
+
 deny contains msg if {
 	some i, claim in input.brief.claims
 	count(object.get(claim, "citations", [])) == 0
