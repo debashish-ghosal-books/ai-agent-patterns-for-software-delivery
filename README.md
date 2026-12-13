@@ -8,9 +8,11 @@ Companion repository for the book by Debashish Ghosal. This repository is for th
 
 ## About the Book
 
-Coming January 2027.
-
 The waits a value stream map finds in software delivery repeat from team to team, and the agent workflows that remove them are built from a small set of patterns. The book teaches ten of those patterns, then shows for twenty delivery workflows which patterns each one combines, how much autonomy to grant it, and which deterministic checks stop it when it goes wrong. It is written for product managers, engineers and architects, quality engineers, DevOps and platform engineers, security engineers, SREs, and the leaders who decide which waits to remove first.
+
+- Formats: Kindle e-book and paperback (6 x 9 in, 274 pages)
+- Paperback ISBN: 9798152126570
+- Published: December 2026
 
 <br clear="right">
 
@@ -45,4 +47,4 @@ All the books and their companion repositories: [github.com/debashish-ghosal-boo
 
 ## License and Copyright
 
-Copyright © 2027 Debashish Ghosal. All rights reserved. You may copy and adapt the templates and configurations in this repository for use inside your own organization. Don't republish or sell them. The full terms are in [LICENSE](LICENSE).
+Copyright © 2026 Debashish Ghosal. All rights reserved. You may copy and adapt the templates and configurations in this repository for use inside your own organization. Don't republish or sell them. The full terms are in [LICENSE](LICENSE).
