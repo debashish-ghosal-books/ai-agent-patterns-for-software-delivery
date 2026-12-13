@@ -78,7 +78,7 @@ When a few items take far longer than the rest, the mean moves with them and sto
 
 ## A.5 Use-Case Measure and Guard Measures
 
-Copy the measure specific to the use case from the Metrics list of its entry, with the entry's definition. For example, a workflow that retries failed builds would record the share of retried jobs that failed again on the retry. Then add the guard measures that apply, so that a shorter wait bought with more failures shows up in the same table: change failure rate for any workflow that changes code or configuration, defect escape rate for workflows that write tests or review code, and MTTD, MTTM and MTTR for workflows that take part in incidents. When a guard measure gets worse while the wait gets shorter, hold the workflow at its current tier until you know why.
+Copy the measure specific to the use case from the Signals list in its entry, with the entry's definition. For example, a workflow that retries failed builds (Use Case 14) would record the retried jobs later traced to a regression. Then add the guard measures that apply, so that a shorter wait bought with more failures shows up in the same table: change failure rate for any workflow that changes code or configuration, defect escape rate for workflows that write tests or review code, and MTTD, MTTM and MTTR for workflows that take part in incidents. When a guard measure gets worse while the wait gets shorter, hold the workflow at its current tier until you know why.
 
 | Measure | Definition | Source | Baseline | After |
 |---|---|---|---|---|
