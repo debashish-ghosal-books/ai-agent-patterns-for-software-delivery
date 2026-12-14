@@ -1,3 +1,5 @@
+[← Back to the author page](https://github.com/debashish-ghosal-books)
+
 # AI Agent Patterns for Software Delivery
 
 *10 Patterns and 20 Workflows That Remove the Waits Across Product, Engineering, Security, and SRE*
@@ -38,16 +40,6 @@ Debashish Ghosal is a product leader, technologist and technical author with mor
 [Amazon author page](https://www.amazon.com/author/debashish.ghosal) · [LinkedIn](https://www.linkedin.com/in/deghosal)
 
 <br clear="right">
-
-## Other Books by the Author
-
-- [The AI-Native Engineering Manager's Field Manual](https://www.amazon.com/dp/B0HTYDWN6H): *Leading the Shift from Traditional Software Teams to Reliable AI-Native Delivery*
-- [The Agentic Delivery Playbook](https://www.amazon.com/dp/B0HTK7ZGN3): *An Operating Manual for Leaders of Engineering Organizations*
-- [The New Engineering Ladder](https://www.amazon.com/dp/B0HTVQW8DC): *What Every Software Engineer Owns When AI Writes the Code, from Junior to Principal*
-- [Leading Through the Cuts](https://www.amazon.com/dp/B0HV3CL76F): *A Technology Leader's Guide to Layoffs, Reorgs, and Shifting Priorities*
-- [The AI Value Stream Handbook](https://www.amazon.com/dp/B0HVYR4M87): *A Guide for IT Leaders and Process Owners to Map Workflows, Find Where Work Waits, and Apply AI*
-
-All the books and their companion repositories: [github.com/debashish-ghosal-books](https://github.com/debashish-ghosal-books)
 
 ## License and Copyright
 
