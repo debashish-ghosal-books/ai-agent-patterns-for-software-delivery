@@ -13,6 +13,7 @@ The waits a value stream map finds in software delivery repeat from team to team
 - Formats: Kindle e-book and paperback (6 x 9 in, 274 pages)
 - E-book ASIN: B0HTKD3K5B
 - Paperback ISBN: 9798152126570
+- Paperback ASIN: B0HW19PY72 ([amazon.com/dp/B0HW19PY72](https://www.amazon.com/dp/B0HW19PY72))
 - Published: December 2026
 - Amazon: [amazon.com/dp/B0HTKD3K5B](https://www.amazon.com/dp/B0HTKD3K5B)
 
