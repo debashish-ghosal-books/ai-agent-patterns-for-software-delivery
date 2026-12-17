@@ -37,7 +37,7 @@ model_routing:                          # layer 4: model tiering
       tier: small
       escalate_to: medium
       escalate_when: [output_failed_schema_check]
-      below_confidence_threshold: hand_to_person
+      below_confidence_threshold: investigate   # the ReAct (P5) step below, as in Use Case 14
       confidence_threshold: 0.8
     investigate:
       tier: medium
